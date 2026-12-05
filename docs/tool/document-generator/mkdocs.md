@@ -15,36 +15,46 @@ MkDocs は Python 製の静的サイトジェネレーターです。Markdown �
 
 ## インストール
 
-```bash title="requirements.txt"
-echo "mkdocs
-mkdocs-material
-mkdocs-git-revision-date-localized-plugin" \
-> requirements.txt
-```
+- requirements.txt の作成
 
-```bash title="MkDocs インストール"
-python3 -m venv venv
-source ./venv/bin/activate
-pip install -U -r requirements.txt
-```
+    ```bash
+    echo "mkdocs
+    mkdocs-material
+    mkdocs-git-revision-date-localized-plugin" \
+    > requirements.txt
+    ```
+
+- MkDocs インストール
+
+    ```bash
+    python3 -m venv venv
+    source ./venv/bin/activate
+    pip install -U -r requirements.txt
+    ```
 
 ## プロジェクトの作成
 
-```bash title="プロジェクト作成コマンド"
-mkdocs new <プロジェクトフォルダパス>
-```
+- プロジェクト作成コマンド
+
+    ```bash
+    mkdocs new <プロジェクトフォルダパス>
+    ```
 
 カレントディレクトリをプロジェクトフォルダとする場合は下記のように実行します。
 
-```bash title="カレントディレクトリにプロジェクトを作成する"
-mkdocs new .
-```
+- カレントディレクトリにプロジェクトを作成する場合
+
+    ```bash title=""
+    mkdocs new .
+    ```
 
 プロジェクト作成後、下記のコマンドを実行し、ブラウザで **http://127.0.0.1:8000/** を参照すると、MkDocs のデフォルト画面を参照することができます。
 
-```bash title="mkdocs 内蔵 Webサーバの起動"
-mkdocs serve
-```
+- mkdocs 内蔵 Webサーバの起動
+
+    ```bash
+    mkdocs serve
+    ```
 
 ## mkdocs.yml 設定例
 
@@ -67,73 +77,75 @@ mkdocs serve
     - attr_list : Markdown要素に HTML属性（class や id 等）を付与できるようにする。
     - md_in_html : HTML ブロック内で Markdown を記述できるようにする。
 
-```diff title="mkdocs.yml 設定例"
---- mkdocs.yml.origin   2026-03-25 08:58:04.357044593 +0900
-+++ mkdocs.yml  2026-03-25 09:01:56.587184376 +0900
-@@ -1 +1,63 @@
- site_name: My Docs
-+
-+nav:
-+  - Home: index.md
-+
-+theme:
-+  name: material
-+  lang: ja
-+  palette:
-+    # Palette toggle for light mode
-+    - media: "(prefers-color-scheme: light)"
-+      primary: blue
-+      scheme: default
-+      toggle:
-+        icon: material/brightness-7
-+        name: Switch to dark mode
-+
-+    # Palette toggle for dark mode
-+    - media: "(prefers-color-scheme: dark)"
-+      primary: blue grey
-+      scheme: slate
-+      toggle:
-+        icon: material/brightness-4
-+        name: Switch to light mode
-+  features:
-+    # ナビゲーションのグループ化表示制御
-+    #- navigation.sections
-+    # コードブロックのコピーボタン
-+    - content.code.copy
-+
-+# フォントサイズ等の画面表示を変更する場合の設定項目
-+#extra_css:
-+#  - css/custom.css
-+
-+plugins:
-+  - tags
-+  - search:
-+      lang: ja
-+  # pip install mkdocs-git-revision-date-localized-plugin
-+  - git-revision-date-localized:
-+      # MKDOCS_CI 環境変数が true にセットされていた場合にプラグインが有効
-+      enabled: !ENV [MKDOCS_CI, false]
-+      enable_creation_date: true
-+
-+markdown_extensions:
-+  - toc:
-+      toc_depth: 4
-+  - admonition
-+  - pymdownx.details
-+  - footnotes
-+  - pymdownx.highlight:
-+      anchor_linenums: true
-+      line_spans: __span
-+      pygments_lang_class: true
-+  - pymdownx.snippets
-+  - pymdownx.superfences:
-+      custom_fences:
-+        - name: mermaid
-+          class: mermaid
-+          format: !!python/name:pymdownx.superfences.fence_code_format
-+  - attr_list
-+  - md_in_html
-```
+- mkdocs.yml 設定例
+
+    ```diff
+    --- mkdocs.yml.origin   2026-03-25 08:58:04.357044593 +0900
+    +++ mkdocs.yml  2026-03-25 09:01:56.587184376 +0900
+    @@ -1 +1,63 @@
+     site_name: My Docs
+    +
+    +nav:
+    +  - Home: index.md
+    +
+    +theme:
+    +  name: material
+    +  lang: ja
+    +  palette:
+    +    # Palette toggle for light mode
+    +    - media: "(prefers-color-scheme: light)"
+    +      primary: blue
+    +      scheme: default
+    +      toggle:
+    +        icon: material/brightness-7
+    +        name: Switch to dark mode
+    +
+    +    # Palette toggle for dark mode
+    +    - media: "(prefers-color-scheme: dark)"
+    +      primary: blue grey
+    +      scheme: slate
+    +      toggle:
+    +        icon: material/brightness-4
+    +        name: Switch to light mode
+    +  features:
+    +    # ナビゲーションのグループ化表示制御
+    +    #- navigation.sections
+    +    # コードブロックのコピーボタン
+    +    - content.code.copy
+    +
+    +# フォントサイズ等の画面表示を変更する場合の設定項目
+    +#extra_css:
+    +#  - css/custom.css
+    +
+    +plugins:
+    +  - tags
+    +  - search:
+    +      lang: ja
+    +  # pip install mkdocs-git-revision-date-localized-plugin
+    +  - git-revision-date-localized:
+    +      # MKDOCS_CI 環境変数が true にセットされていた場合にプラグインが有効
+    +      enabled: !ENV [MKDOCS_CI, false]
+    +      enable_creation_date: true
+    +
+    +markdown_extensions:
+    +  - toc:
+    +      toc_depth: 4
+    +  - admonition
+    +  - pymdownx.details
+    +  - footnotes
+    +  - pymdownx.highlight:
+    +      anchor_linenums: true
+    +      line_spans: __span
+    +      pygments_lang_class: true
+    +  - pymdownx.snippets
+    +  - pymdownx.superfences:
+    +      custom_fences:
+    +        - name: mermaid
+    +          class: mermaid
+    +          format: !!python/name:pymdownx.superfences.fence_code_format
+    +  - attr_list
+    +  - md_in_html
+    ```
 
 ---
 
@@ -141,12 +153,14 @@ mkdocs serve
 
 ### 起動スクリプト
 
-**livereload** を確実に有効にしたい場合は下記のようなスクリプトを用意しておくと便利です。
+**livereload** （プロジェクト関連ファイル編集時の自動読み込み）を確実に有効にしたい場合は下記のようなスクリプトを用意しておくと便利です。
 
-```bash title="起動スクリプト"
-echo 'exec mkdocs serve --livereload "$@"' > mkdocs_serve
-chmod u+x mkdocs_serve
-```
+- 起動スクリプト
+
+    ```bash
+    echo 'exec mkdocs serve --livereload "$@"' > mkdocs_serve
+    chmod u+x mkdocs_serve
+    ```
 
 ### ローカルホスト (127.0.0.1) 以外からも接続を受け付ける場合
 
@@ -165,7 +179,7 @@ pages:
   stage: deploy
   script:
     - pip3 install -r requirements.txt
-    - mkdocs build -d public
+    - mkdocs build --no-directory-urls -d public
   artifacts:
     paths:
       - public
@@ -182,6 +196,31 @@ venv/
 " > .gitignore
 ```
 
+---
+
+## Tips
+
+### ビルドしたプロジェクトの内部リンク
+
+`mkdocs build` で静的サイト（HTML）を生成する際、オプションによって**出力されるファイル構成とページ間リンクの形式**が変わります。公開・閲覧する環境に合わせて使い分けます。
+
+- Web サーバで公開することを前提にしたビルド方法（デフォルト）
+
+    ```bash
+    mkdocs build -d public
+    ```
+
+    例えば `about.md` をビルドすると `public/about/index.html` として出力され、ナビゲーションや本文中のリンク先も `about/` のようにディレクトリを指す形式になります。
+    Web サーバ上では `about/` にアクセスすると自動的に `index.html` が表示され、URL から `.html` を省ける利点があります。一方、出力された `index.html` をローカル PC でブラウザから直接開いた場合（`file://`）は、Web サーバの自動読み込みが働かないため、リンクをクリックしてもページに正しく遷移できません。
+
+- ビルドした HTML を Web サーバ無しで参照することを想定したビルド方法
+
+    ```bash
+    mkdocs build --no-directory-urls -d public
+    ```
+
+    `--no-directory-urls` を付けると、`about.md` は `public/about.html` として出力され、ナビゲーションや本文中のリンク先も `about.html` のように HTML ファイルへの直接リンクになります。
+    ビルドしたファイル一式をローカル PC や共有フォルダに置き、Web サーバを使わずにブラウザで `index.html` を直接開いて閲覧したい場合に指定します（Web サーバ上で公開しても問題なく動作します）。
 
 ## 参考サイト
 
