@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 756" width="820" height="756">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#333333" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="756" fill="#ffffff" />
+
+  <!-- Outer Subgraph: BedrockCustom -->
+  <rect x="20" y="20" width="780" height="716" rx="4" fill="#ffffde" fill-opacity="0.45" stroke="#aaaa33" stroke-width="1.5" />
+  <text x="410" y="44" font-size="15" font-weight="bold" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Amazon Bedrock モデルカスタマイズ</text>
+
+  <!-- Subgraph CPT -->
+  <rect x="44" y="64" width="412" height="328" rx="4" fill="#ffffde" stroke="#aaaa33" stroke-width="1.5" />
+  <text x="250" y="88" font-size="13.5" font-weight="bold" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">① 継続的な事前トレーニング (Continued Pre-training)</text>
+
+  <!-- Node: UnlabeledData -->
+  <rect x="68" y="108" width="364" height="68" rx="4" fill="#ECECFF" stroke="#9370DB" stroke-width="1.5" />
+  <text x="250" y="137" font-size="14" font-weight="500" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">S3上のラベルなしデータ</text>
+  <text x="250" y="159" font-size="12.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">(医療文書、金融レポート、社内Wiki等)</text>
+
+  <!-- Node: BaseFM -->
+  <rect x="496" y="206" width="276" height="68" rx="4" fill="#ECECFF" stroke="#9370DB" stroke-width="1.5" />
+  <text x="634" y="235" font-size="14" font-weight="500" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">基盤モデル (FM)</text>
+  <text x="634" y="257" font-size="12.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Amazon Titan Text 等</text>
+
+  <!-- Node: DomainFM -->
+  <rect x="68" y="302" width="364" height="68" rx="4" fill="#ECECFF" stroke="#9370DB" stroke-width="1.5" />
+  <text x="250" y="331" font-size="14" font-weight="500" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">ドメイン特化カスタムモデル</text>
+  <text x="250" y="353" font-size="12.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">(専門分野を理解)</text>
+
+  <!-- Arrow: UnlabeledData -> BaseFM -->
+  <path d="M 432 142 C 540 142, 600 160, 600 198" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="488" y="124" width="142" height="36" rx="3" fill="#f8f8ea" />
+  <text x="559" y="139" font-size="12" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">ドメイン適応</text>
+  <text x="559" y="155" font-size="11.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">(知識・専門用語習得)</text>
+
+  <!-- Arrow: BaseFM -> DomainFM -->
+  <path d="M 556 274 C 556 324, 480 336, 440 336" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- Subgraph FT -->
+  <rect x="44" y="424" width="732" height="292" rx="4" fill="#ffffde" stroke="#aaaa33" stroke-width="1.5" />
+  <text x="410" y="448" font-size="13.5" font-weight="bold" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">② ファインチューニング (Fine-tuning)</text>
+
+  <!-- Node: LabeledData -->
+  <rect x="220" y="472" width="380" height="68" rx="4" fill="#ECECFF" stroke="#9370DB" stroke-width="1.5" />
+  <text x="410" y="501" font-size="14" font-weight="500" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">S3上のラベル付きデータ</text>
+  <text x="410" y="523" font-size="12.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">(入出力ペア: Prompt + Response)</text>
+
+  <!-- Node: TaskFM -->
+  <rect x="220" y="598" width="380" height="68" rx="4" fill="#ECECFF" stroke="#9370DB" stroke-width="1.5" />
+  <text x="410" y="627" font-size="14" font-weight="500" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">タスク特化カスタムモデル</text>
+  <text x="410" y="649" font-size="12.5" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">(特定形式・高品質レスポンス)</text>
+
+  <!-- Arrow: DomainFM -.-> LabeledData (dashed) -->
+  <path d="M 250 370 C 250 420, 320 432, 320 464" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+  <rect x="234" y="396" width="76" height="22" rx="3" fill="#f8f8ea" />
+  <text x="272" y="411" font-size="12" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">タスク適応</text>
+
+  <!-- Arrow: BaseFM -> LabeledData (solid) -->
+  <path d="M 650 274 C 650 370, 520 400, 520 464" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="570" y="370" width="76" height="22" rx="3" fill="#f8f8ea" />
+  <text x="608" y="385" font-size="12" fill="#333333" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">タスク適応</text>
+
+  <!-- Arrow: LabeledData -> TaskFM -->
+  <path d="M 410 540 L 410 590" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#arrow)" />
+</svg>

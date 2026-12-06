@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%">
+  <defs>
+    <!-- Shadows -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14" />
+    </filter>
+    
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="input-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f7ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="hidden-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff" />
+      <stop offset="100%" stop-color="#ede9fe" />
+    </linearGradient>
+    <linearGradient id="output-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#d1fae5" />
+    </linearGradient>
+    <linearGradient id="loss-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f2" />
+      <stop offset="100%" stop-color="#ffe4e6" />
+    </linearGradient>
+    
+    <!-- Arrow Markers -->
+    <marker id="arrow-forward" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-backward" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 2 L 7 5 L 0 8 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; fill: #0f172a; font-size: 18px; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-weight: 400; fill: #475569; font-size: 12.5px; }
+    .layer-title { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 14px; }
+    .layer-subtitle { font-family: system-ui, -apple-system, sans-serif; font-weight: 500; font-size: 11.5px; fill: #64748b; }
+    .node-label { font-family: 'Times New Roman', Times, serif; font-style: italic; font-size: 18px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+    .flow-label { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 12px; }
+    .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Outer Card Background -->
+  <rect x="2" y="2" width="956" height="536" rx="16" fill="url(#bg-grad)" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+
+  <!-- Header -->
+  <g transform="translate(36, 28)">
+    <rect x="0" y="2" width="4" height="26" rx="2" fill="#2563eb" />
+    <text x="14" y="16" class="title">ニューラルネットワークの基本構成要素（多層パーセプトロン: MLP）</text>
+    <text x="14" y="34" class="subtitle">各層のニューロン結合、順伝播（Forward Propagation）と誤差逆伝播（Backpropagation）の全体像</text>
+  </g>
+
+  <!-- Top Flow: Forward Propagation -->
+  <g transform="translate(90, 74)">
+    <rect x="0" y="0" width="780" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+    <path d="M 16 14 L 760 14" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-forward)" />
+    <rect x="270" y="3" width="240" height="22" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+    <text x="390" y="18" fill="#1d4ed8" class="flow-label" text-anchor="middle">① 順伝播 (Forward Propagation: 入力 → 特徴抽出 → 予測)</text>
+  </g>
+
+  <!-- Layer Containers Backgrounds -->
+  <!-- 1. Input Layer Column Box -->
+  <rect x="60" y="114" width="160" height="326" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 4" />
+  <text x="140" y="136" class="layer-title" fill="#1e40af" text-anchor="middle">入力層 (Input)</text>
+  <text x="140" y="152" class="layer-subtitle" text-anchor="middle">説明変数・特徴量</text>
+
+  <!-- 2. Hidden Layer Column Box -->
+  <rect x="330" y="114" width="180" height="326" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="4 4" />
+  <text x="420" y="136" class="layer-title" fill="#5b21b6" text-anchor="middle">隠れ層 (Hidden)</text>
+  <text x="420" y="152" class="layer-subtitle" text-anchor="middle">特徴表現の自動抽出</text>
+
+  <!-- 3. Output Layer Column Box -->
+  <rect x="620" y="114" width="150" height="326" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="4 4" />
+  <text x="695" y="136" class="layer-title" fill="#065f46" text-anchor="middle">出力層 (Output)</text>
+  <text x="695" y="152" class="layer-subtitle" text-anchor="middle">予測値の出力</text>
+
+  <!-- 4. Loss Function Box (Evaluation) -->
+  <rect x="800" y="180" width="125" height="195" rx="12" fill="url(#loss-grad)" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="862.5" y="204" class="layer-title" fill="#991b1b" text-anchor="middle">② 損失関数</text>
+  <text x="862.5" y="220" font-family="system-ui, sans-serif" font-size="10.5px" fill="#b91c1c" text-anchor="middle">(Loss Function)</text>
+
+  <rect x="812" y="235" width="101" height="50" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1" />
+  <text x="862.5" y="253" font-family="'Times New Roman', serif" font-style="italic" font-size="14" font-weight="bold" fill="#7f1d1d" text-anchor="middle">L(y, &#375;)</text>
+  <text x="862.5" y="272" font-family="system-ui, sans-serif" font-size="9.5px" fill="#64748b" text-anchor="middle">MSE / BCE 等</text>
+
+  <!-- Target label entry y -->
+  <rect x="812" y="300" width="101" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="862.5" y="321" font-family="system-ui, sans-serif" font-size="11px" fill="#334155" text-anchor="middle">正解ラベル: <tspan font-family="'Times New Roman', serif" font-style="italic" font-weight="bold" fill="#0f172a">y</tspan></text>
+
+  <path d="M 862.5 300 L 862.5 288" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)" />
+
+  <!-- Synaptic Connections (Edges) -->
+  <!-- Layer 1 -> Layer 2 (12 lines) -->
+  <g stroke="#94a3b8" stroke-width="1.5" opacity="0.4">
+    <!-- From x1 (140, 200) -->
+    <line x1="140" y1="200" x2="420" y2="185" />
+    <line x1="140" y1="200" x2="420" y2="245" />
+    <line x1="140" y1="200" x2="420" y2="305" />
+    <line x1="140" y1="200" x2="420" y2="365" />
+    <!-- From x2 (140, 280) -->
+    <line x1="140" y1="280" x2="420" y2="185" />
+    <line x1="140" y1="280" x2="420" y2="245" />
+    <line x1="140" y1="280" x2="420" y2="305" />
+    <line x1="140" y1="280" x2="420" y2="365" />
+    <!-- From x3 (140, 360) -->
+    <line x1="140" y1="360" x2="420" y2="185" />
+    <line x1="140" y1="360" x2="420" y2="245" />
+    <line x1="140" y1="360" x2="420" y2="305" />
+    <line x1="140" y1="360" x2="420" y2="365" />
+  </g>
+
+  <!-- Weight Matrix Label 1 -->
+  <g transform="translate(265, 215)">
+    <rect x="-38" y="-13" width="76" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="3" font-family="'Times New Roman', serif" font-style="italic" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">W<tspan font-size="10" dy="-4">(1)</tspan><tspan font-size="12.5" dy="4">, b</tspan><tspan font-size="10" dy="-4">(1)</tspan></text>
+  </g>
+
+  <!-- Layer 2 -> Layer 3 (4 lines) -->
+  <g stroke="#8b5cf6" stroke-width="1.6" opacity="0.45">
+    <line x1="420" y1="185" x2="695" y2="275" />
+    <line x1="420" y1="245" x2="695" y2="275" />
+    <line x1="420" y1="305" x2="695" y2="275" />
+    <line x1="420" y1="365" x2="695" y2="275" />
+  </g>
+
+  <!-- Weight Matrix Label 2 -->
+  <g transform="translate(560, 230)">
+    <rect x="-38" y="-13" width="76" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="3" font-family="'Times New Roman', serif" font-style="italic" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">W<tspan font-size="10" dy="-4">(2)</tspan><tspan font-size="12.5" dy="4">, b</tspan><tspan font-size="10" dy="-4">(2)</tspan></text>
+  </g>
+
+  <!-- Connection to Loss -->
+  <path d="M 721 275 L 812 260" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-gray)" />
+
+  <!-- Input Nodes (x1, x2, x3) -->
+  <g transform="translate(140, 200)">
+    <circle cx="0" cy="0" r="23" fill="url(#input-grad)" stroke="#2563eb" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#1e3a8a">x<tspan font-size="11" dy="4">1</tspan></text>
+  </g>
+  <g transform="translate(140, 280)">
+    <circle cx="0" cy="0" r="23" fill="url(#input-grad)" stroke="#2563eb" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#1e3a8a">x<tspan font-size="11" dy="4">2</tspan></text>
+  </g>
+  <g transform="translate(140, 360)">
+    <circle cx="0" cy="0" r="23" fill="url(#input-grad)" stroke="#2563eb" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#1e3a8a">x<tspan font-size="11" dy="4">3</tspan></text>
+  </g>
+
+  <!-- Hidden Nodes (h1, h2, h3, h4) -->
+  <g transform="translate(420, 185)">
+    <circle cx="0" cy="0" r="22" fill="url(#hidden-grad)" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#4c1d95">h<tspan font-size="11" dy="4">1</tspan></text>
+  </g>
+  <g transform="translate(420, 245)">
+    <circle cx="0" cy="0" r="22" fill="url(#hidden-grad)" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#4c1d95">h<tspan font-size="11" dy="4">2</tspan></text>
+  </g>
+  <g transform="translate(420, 305)">
+    <circle cx="0" cy="0" r="22" fill="url(#hidden-grad)" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#4c1d95">h<tspan font-size="11" dy="4">3</tspan></text>
+  </g>
+  <g transform="translate(420, 365)">
+    <circle cx="0" cy="0" r="22" fill="url(#hidden-grad)" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#4c1d95">h<tspan font-size="11" dy="4">4</tspan></text>
+  </g>
+
+  <!-- Output Node (y_hat) -->
+  <g transform="translate(695, 275)">
+    <circle cx="0" cy="0" r="25" fill="url(#output-grad)" stroke="#059669" stroke-width="2.4" filter="url(#node-shadow)" />
+    <text x="0" y="0" class="node-label" fill="#064e3b">&#375;</text>
+  </g>
+  <text x="695" y="318" font-family="system-ui, sans-serif" font-size="11px" font-weight="600" fill="#047857" text-anchor="middle">予測値</text>
+
+  <!-- Neuron Inner Computation Detail Callout (Center Bottom) -->
+  <g transform="translate(420, 412)">
+    <rect x="-105" y="-12" width="210" height="24" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1" />
+    <text x="0" y="4" font-family="system-ui, sans-serif" font-size="11px" font-weight="600" text-anchor="middle" fill="#6d28d9">ニューロン演算: a = f(W·x + b)</text>
+  </g>
+
+  <!-- Backward Flow Indicator (Bottom) -->
+  <g transform="translate(90, 458)">
+    <rect x="0" y="0" width="780" height="28" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
+    <path d="M 760 14 L 16 14" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#arrow-backward)" />
+    <rect x="190" y="3" width="400" height="22" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1" />
+    <text x="390" y="18" fill="#b91c1c" class="flow-label" text-anchor="middle">③ 誤差逆伝播法 (Backpropagation: 損失から勾配 ∂L/∂W を逆伝播して更新)</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="516" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">AWS Certified AI Practitioner (AIF-C01) | Neural Network Architecture Diagram</text>
+
+</svg>

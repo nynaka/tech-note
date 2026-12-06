@@ -27,6 +27,21 @@ ollama --version
 [公式サイト](https://ollama.com/search) でモデルが公開されています。  
 まともな GPU を持っていないため GPU を必要としないモデルを使用します。
 
+### [gpt-oss:20b](https://ollama.com/library/gpt-oss)
+
+- モデルのロード
+
+    ```bash
+    ollama pull gpt-oss:20b
+    ```
+
+- モデルの実行
+
+    ```bash
+    ollama run gpt-oss:20b
+    ```
+
+
 ### [igorls/gemma-4-12B-it-qat-q4_0-unquantized-heretic](https://ollama.com/igorls/gemma-4-12B-it-qat-q4_0-unquantized-heretic)
 
     ```bash

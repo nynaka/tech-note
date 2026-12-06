@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 680" width="1620" height="680">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <filter id="card-shadow-lg" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-cost" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="cost-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="35%" stop-color="#3b82f6" />
+      <stop offset="70%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#dc2626" />
+    </linearGradient>
+    <linearGradient id="pe-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="rag-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="ft-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="cpt-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="pt-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1620" height="680" fill="#f8fafc" />
+
+  <!-- Header Title -->
+  <rect x="460" y="18" width="700" height="62" rx="12" fill="url(#root-grad)" stroke="#334155" stroke-width="2" filter="url(#card-shadow-lg)" />
+  <text x="810" y="44" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル適応アプローチの比較 (Model Adaptation Approaches)</text>
+  <text x="810" y="65" font-size="12" font-weight="normal" fill="#94a3b8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト・導入スピード vs 専門性・モデル重み更新の有無 (AIF-C01 第3分野)</text>
+
+  <!-- Region 1: No Weight Updates -->
+  <rect x="25" y="100" width="625" height="445" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+  <text x="45" y="125" font-size="12" font-weight="bold" fill="#15803d" letter-spacing="0.5" font-family="system-ui, -apple-system, sans-serif">NO WEIGHT UPDATES（モデルの重み更新なし・低コスト／高速導入）</text>
+
+  <!-- Region 2: Weight Updates Required -->
+  <rect x="665" y="100" width="930" height="445" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" />
+  <text x="685" y="125" font-size="12" font-weight="bold" fill="#6d28d9" letter-spacing="0.5" font-family="system-ui, -apple-system, sans-serif">WEIGHT UPDATES REQUIRED（モデルの重み更新あり・高専門性／高コスト）</text>
+
+  <!-- Card 1: Prompt Engineering -->
+  <g filter="url(#card-shadow)">
+    <rect x="45" y="145" width="270" height="380" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+    <rect x="45" y="145" width="270" height="62" rx="10" fill="url(#pe-grad)" />
+    <rect x="45" y="195" width="270" height="12" fill="url(#pe-grad)" />
+    <text x="180" y="170" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">1. プロンプトエンジニアリング</text>
+    <text x="180" y="190" font-size="11" fill="#d1fae5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Prompt Engineering</text>
+  </g>
+  <rect x="95" y="218" width="170" height="22" rx="11" fill="#dcfce7" />
+  <text x="180" y="233" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル重み更新: なし</text>
+
+  <text x="62" y="262" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">入力・使用データ</text>
+  <text x="62" y="280" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・指示文と少数の入出力例のみ</text>
+  <text x="62" y="297" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・事前学習データの準備不要</text>
+
+  <line x1="62" y1="312" x2="298" y2="312" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="62" y="332" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">主な特徴・メリット</text>
+  <text x="62" y="350" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・コスト最小・即時利用が可能</text>
+  <text x="62" y="367" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・Zero-shot / Few-shot / CoT</text>
+  <text x="62" y="384" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・汎用タスクや出力形式の誘導</text>
+
+  <line x1="62" y1="399" x2="298" y2="399" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="62" y="419" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">試験での選定基準 / AWS</text>
+  <text x="62" y="437" font-size="10.5" fill="#475569" font-family="system-ui, -apple-system, sans-serif">まず最初に試すべき基本アプローチ</text>
+  <text x="62" y="454" font-size="10.5" fill="#047857" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Bedrock Playground / Prompt Mgmt</text>
+
+  <rect x="60" y="476" width="240" height="34" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="180" y="497" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト: 最小 ／ スピード: 最速</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 315 335 L 352 335" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <text x="335" y="322" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">知識追加</text>
+
+  <!-- Card 2: RAG -->
+  <g filter="url(#card-shadow)">
+    <rect x="358" y="145" width="270" height="380" rx="10" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
+    <rect x="358" y="145" width="270" height="62" rx="10" fill="url(#rag-grad)" />
+    <rect x="358" y="195" width="270" height="12" fill="url(#rag-grad)" />
+    <text x="493" y="170" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">2. RAG (検索拡張生成)</text>
+    <text x="493" y="190" font-size="11" fill="#e0f2fe" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Retrieval-Augmented Generation</text>
+  </g>
+  <rect x="408" y="218" width="170" height="22" rx="11" fill="#e0f2fe" />
+  <text x="493" y="233" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル重み更新: なし</text>
+
+  <text x="375" y="262" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">入力・使用データ</text>
+  <text x="375" y="280" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・外部ナレッジ (社内文書・DB等)</text>
+  <text x="375" y="297" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・検索結果をプロンプトへ注入</text>
+
+  <line x1="375" y1="312" x2="611" y2="312" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="375" y="332" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">主な特徴・メリット</text>
+  <text x="375" y="350" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・ハルシネーションの抑制に最適</text>
+  <text x="375" y="367" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・最新情報の即時反映が可能</text>
+  <text x="375" y="384" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・回答根拠 (ソース引用) を提示</text>
+
+  <line x1="375" y1="399" x2="611" y2="399" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="375" y="419" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">試験での選定基準 / AWS</text>
+  <text x="375" y="437" font-size="10.5" fill="#475569" font-family="system-ui, -apple-system, sans-serif">頻繁に更新される独自知識の参照</text>
+  <text x="375" y="454" font-size="10.5" fill="#0369a1" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Bedrock Knowledge Bases</text>
+
+  <rect x="373" y="476" width="240" height="34" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" />
+  <text x="493" y="497" font-size="11" font-weight="bold" fill="#075985" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト: 低〜中 ／ 更新: リアルタイム</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 628 335 L 675 335" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <text x="652" y="322" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">タスク特化</text>
+
+  <!-- Card 3: Fine-tuning -->
+  <g filter="url(#card-shadow)">
+    <rect x="681" y="145" width="270" height="380" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" />
+    <rect x="681" y="145" width="270" height="62" rx="10" fill="url(#ft-grad)" />
+    <rect x="681" y="195" width="270" height="12" fill="url(#ft-grad)" />
+    <text x="816" y="170" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">3. ファインチューニング</text>
+    <text x="816" y="190" font-size="11" fill="#ede9fe" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Fine-tuning (Instruction Tuning)</text>
+  </g>
+  <rect x="731" y="218" width="170" height="22" rx="11" fill="#ede9fe" />
+  <text x="816" y="233" font-size="11" font-weight="bold" fill="#5b21b6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル重み更新: あり</text>
+
+  <text x="698" y="262" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">入力・使用データ</text>
+  <text x="698" y="280" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・ラベル付きデータ (教師あり)</text>
+  <text x="698" y="297" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・Prompt-Response ペア (S3)</text>
+
+  <line x1="698" y1="312" x2="934" y2="312" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="698" y="332" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">主な特徴・メリット</text>
+  <text x="698" y="350" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・特定タスクの推論精度を向上</text>
+  <text x="698" y="367" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・独自の文体や出力形式を固定</text>
+  <text x="698" y="384" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・プロンプト長を短縮可能</text>
+
+  <line x1="698" y1="399" x2="934" y2="399" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="698" y="419" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">試験での選定基準 / AWS</text>
+  <text x="698" y="437" font-size="10.5" fill="#475569" font-family="system-ui, -apple-system, sans-serif">スタイル統一や特定形式の厳守</text>
+  <text x="698" y="454" font-size="10.5" fill="#6d28d9" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Bedrock Custom Models (FT)</text>
+
+  <rect x="696" y="476" width="240" height="34" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1" />
+  <text x="816" y="497" font-size="11" font-weight="bold" fill="#5b21b6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト: 中〜高 ／ 専用モデル生成</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 951 335 L 988 335" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <text x="970" y="322" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">知識注入</text>
+
+  <!-- Card 4: Continued Pre-training -->
+  <g filter="url(#card-shadow)">
+    <rect x="994" y="145" width="270" height="380" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5" />
+    <rect x="994" y="145" width="270" height="62" rx="10" fill="url(#cpt-grad)" />
+    <rect x="994" y="195" width="270" height="12" fill="url(#cpt-grad)" />
+    <text x="1129" y="170" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">4. 継続的な事前トレーニング</text>
+    <text x="1129" y="190" font-size="11" fill="#fef3c7" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Continued Pre-training</text>
+  </g>
+  <rect x="1044" y="218" width="170" height="22" rx="11" fill="#fef3c7" />
+  <text x="1129" y="233" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル重み更新: あり</text>
+
+  <text x="1011" y="262" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">入力・使用データ</text>
+  <text x="1011" y="280" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・大量のラベルなしテキスト (S3)</text>
+  <text x="1011" y="297" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・ドメイン固有の文書・専門語彙</text>
+
+  <line x1="1011" y1="312" x2="1247" y2="312" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="1011" y="332" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">主な特徴・メリット</text>
+  <text x="1011" y="350" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・医療・金融・法律等のドメイン適応</text>
+  <text x="1011" y="367" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・未知の業界用語や概念を深く習得</text>
+  <text x="1011" y="384" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・プロンプトで補えない知識を内在化</text>
+
+  <line x1="1011" y1="399" x2="1247" y2="399" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="1011" y="419" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">試験での選定基準 / AWS</text>
+  <text x="1011" y="437" font-size="10.5" fill="#475569" font-family="system-ui, -apple-system, sans-serif">ラベルなしデータで専門分野に適応</text>
+  <text x="1011" y="454" font-size="10.5" fill="#b45309" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Bedrock Custom Models (CPT)</text>
+
+  <rect x="1009" y="476" width="240" height="34" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1" />
+  <text x="1129" y="497" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト: 高 ／ ドメイン知識習得</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M 1264 335 L 1301 335" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <text x="1283" y="322" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">ゼロ構築</text>
+
+  <!-- Card 5: Pre-training from Scratch -->
+  <g filter="url(#card-shadow)">
+    <rect x="1307" y="145" width="270" height="380" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
+    <rect x="1307" y="145" width="270" height="62" rx="10" fill="url(#pt-grad)" />
+    <rect x="1307" y="195" width="270" height="12" fill="url(#pt-grad)" />
+    <text x="1442" y="170" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">5. ゼロからの事前学習</text>
+    <text x="1442" y="190" font-size="11" fill="#fee2e2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Pre-training from Scratch</text>
+  </g>
+  <rect x="1357" y="218" width="170" height="22" rx="11" fill="#fee2e2" />
+  <text x="1442" y="233" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">モデル重み更新: あり (新規)</text>
+
+  <text x="1324" y="262" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">入力・使用データ</text>
+  <text x="1324" y="280" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・莫大なラベルなしデータ</text>
+  <text x="1324" y="297" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・数兆トークン規模のコーパス</text>
+
+  <line x1="1324" y1="312" x2="1560" y2="312" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="1324" y="332" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">主な特徴・メリット</text>
+  <text x="1324" y="350" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・基盤モデル自体をゼロから構築</text>
+  <text x="1324" y="367" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・構造やトークナイザも完全独自</text>
+  <text x="1324" y="384" font-size="11" fill="#334155" font-family="system-ui, -apple-system, sans-serif">・計算資源と開発期間が極めて大</text>
+
+  <line x1="1324" y1="399" x2="1560" y2="399" stroke="#e2e8f0" stroke-width="1" />
+
+  <text x="1324" y="419" font-size="11" font-weight="bold" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif">試験での選定基準 / AWS</text>
+  <text x="1324" y="437" font-size="10.5" fill="#475569" font-family="system-ui, -apple-system, sans-serif">既存FMで要件を満たせない極稀な例</text>
+  <text x="1324" y="454" font-size="10.5" fill="#b91c1c" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">Amazon SageMaker / Trainium</text>
+
+  <rect x="1322" y="476" width="240" height="34" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
+  <text x="1442" y="497" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">コスト: 莫大 ／ 開発: 数週間〜</text>
+
+  <!-- Bottom Comparison Axis Bar -->
+  <rect x="25" y="565" width="1570" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#card-shadow)" />
+  <text x="45" y="592" font-size="12" font-weight="bold" fill="#1e293b" font-family="system-ui, -apple-system, sans-serif">コスト・必要データ量・導入期間</text>
+  <text x="45" y="618" font-size="11" fill="#059669" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">最小・データ不要・即時</text>
+  <line x1="205" y1="613" x2="1365" y2="613" stroke="url(#cost-grad)" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-cost)" />
+  <text x="1385" y="618" font-size="11" fill="#dc2626" font-weight="bold" font-family="system-ui, -apple-system, sans-serif">莫大・数兆トークン・長期開発</text>
+  <text x="810" y="592" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">試験の鉄則：まずは「プロンプトエンジニアリング → RAG → ファインチューニング → 継続事前学習」の順で検討する</text>
+
+  <!-- Footer -->
+  <text x="30" y="662" font-size="11.5" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif">AWS Certified AI Practitioner (AIF-C01) 学習リファレンス | Domain 3: Foundation Model Adaptation Approaches</text>
+</svg>

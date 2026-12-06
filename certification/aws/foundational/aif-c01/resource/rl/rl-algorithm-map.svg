@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 630" width="100%" height="100%">
+  <defs>
+    <!-- Shadows -->
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <filter id="shadow-md" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="mb-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="mf-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e40af" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="vb-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="pb-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="ac-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e40af" />
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <style>
+    .font-sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .title-white { font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .sub-white { font-weight: 400; fill: #e2e8f0; text-anchor: middle; font-size: 11px; }
+    .leaf-text { font-weight: 600; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="1400" height="630" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Connecting Lines from Root to L1 -->
+  <!-- Root to Model-Based (184, 115) -->
+  <path d="M 700 75 C 700 95, 184 85, 184 115" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+  <!-- Root to Model-Free (872, 115) -->
+  <path d="M 700 75 C 700 95, 872 85, 872 115" fill="none" stroke="#1e40af" stroke-width="2.5" marker-end="url(#arrow-blue)" stroke-linecap="round" />
+
+  <!-- Connecting Lines from Model-Free (872, 165) to L2 -->
+  <!-- To Value-Based (528, 205) -->
+  <path d="M 872 165 C 872 185, 528 185, 528 205" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-sky)" stroke-linecap="round" />
+  <!-- To Policy-Based (872, 205) -->
+  <path d="M 872 165 L 872 205" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+  <!-- To Actor-Critic (1216, 205) -->
+  <path d="M 872 165 C 872 185, 1216 185, 1216 205" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <!-- ==================== LEVEL 0: ROOT ==================== -->
+  <g filter="url(#shadow-md)">
+    <rect x="520" y="24" width="360" height="52" rx="12" fill="url(#root-grad)" stroke="#334155" stroke-width="1.5" />
+    <text x="700" y="45" class="font-sans title-white" font-size="16">強化学習アルゴリズム</text>
+    <text x="700" y="63" class="font-sans sub-white" font-size="12">(RL Algorithms)</text>
+  </g>
+
+  <!-- ==================== LEVEL 1 ==================== -->
+  <!-- 1. Model-Based Node (x: 184) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="44" y="115" width="280" height="50" rx="10" fill="url(#mb-grad)" stroke="#b45309" stroke-width="1.5" />
+    <text x="184" y="136" class="font-sans title-white" font-size="14">モデルベース (Model-Based)</text>
+    <text x="184" y="152" class="font-sans sub-white">遷移確率・報酬関数を予測</text>
+  </g>
+
+  <!-- 2. Model-Free Node (x: 872) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="672" y="115" width="400" height="50" rx="10" fill="url(#mf-grad)" stroke="#1e3a8a" stroke-width="1.5" />
+    <text x="872" y="136" class="font-sans title-white" font-size="14.5">モデルフリー (Model-Free)</text>
+    <text x="872" y="152" class="font-sans sub-white">試行錯誤で直接学習 (現在の主流)</text>
+  </g>
+
+  <!-- ==================== LEVEL 2 (under Model-Free) ==================== -->
+  <!-- Col 1: Value-Based -->
+  <g filter="url(#shadow-sm)">
+    <rect x="393" y="205" width="270" height="50" rx="9" fill="url(#vb-grad)" stroke="#0369a1" stroke-width="1.5" />
+    <text x="528" y="226" class="font-sans title-white" font-size="13.5">価値ベース (Value-Based)</text>
+    <text x="528" y="242" class="font-sans sub-white">Q値を学習し行動決定</text>
+  </g>
+
+  <!-- Col 2: Policy-Based -->
+  <g filter="url(#shadow-sm)">
+    <rect x="737" y="205" width="270" height="50" rx="9" fill="url(#pb-grad)" stroke="#6d28d9" stroke-width="1.5" />
+    <text x="872" y="226" class="font-sans title-white" font-size="13.5">方策ベース (Policy-Based)</text>
+    <text x="872" y="242" class="font-sans sub-white">方策 π(a|s) を直接最適化</text>
+  </g>
+
+  <!-- Col 3: Actor-Critic -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1081" y="205" width="270" height="50" rx="9" fill="url(#ac-grad)" stroke="#047857" stroke-width="1.5" />
+    <text x="1216" y="226" class="font-sans title-white" font-size="13.5">アクター・クリティック (Actor-Critic)</text>
+    <text x="1216" y="242" class="font-sans sub-white">方策と価値を同時学習</text>
+  </g>
+
+  <!-- Col 0: Model-Based Trunk and Leaves -->
+  <path d="M 184 165 L 184 181 L 60 181 L 60 459.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 60 309.0 L 82 309.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="82" y="285" width="242" height="48" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="82" y="285" width="5" height="48" rx="2" fill="#d97706" />
+    <text x="205.0" y="309.0" class="font-sans leaf-text" fill="#78350f">Dyna-Q</text>
+  </g>
+  <path d="M 60 384.0 L 82 384.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="82" y="360" width="242" height="48" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="82" y="360" width="5" height="48" rx="2" fill="#d97706" />
+    <text x="205.0" y="384.0" class="font-sans leaf-text" fill="#78350f">AlphaZero / MCTS</text>
+  </g>
+  <path d="M 60 459.0 L 82 459.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="82" y="435" width="242" height="48" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="82" y="435" width="5" height="48" rx="2" fill="#d97706" />
+    <text x="205.0" y="459.0" class="font-sans leaf-text" fill="#78350f">World Models</text>
+  </g>
+
+  <!-- Col 1: Value-Based Trunk and Leaves -->
+  <path d="M 528 255 L 528 270 L 409 270 L 409 519.0" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 409 309.0 L 431 309.0" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-sky)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="431" y="285" width="232" height="48" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5" />
+    <rect x="431" y="285" width="5" height="48" rx="2" fill="#0284c7" />
+    <text x="549.0" y="309.0" class="font-sans leaf-text" fill="#0369a1">Q-Learning (Q学習)</text>
+  </g>
+  <path d="M 409 379.0 L 431 379.0" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-sky)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="431" y="355" width="232" height="48" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5" />
+    <rect x="431" y="355" width="5" height="48" rx="2" fill="#0284c7" />
+    <text x="549.0" y="379.0" class="font-sans leaf-text" fill="#0369a1">SARSA</text>
+  </g>
+  <path d="M 409 449.0 L 431 449.0" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-sky)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="431" y="425" width="232" height="48" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5" />
+    <rect x="431" y="425" width="5" height="48" rx="2" fill="#0284c7" />
+    <text x="549.0" y="449.0" class="font-sans leaf-text" fill="#0369a1">DQN (Deep Q-Network)</text>
+  </g>
+  <path d="M 409 519.0 L 431 519.0" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-sky)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="431" y="495" width="232" height="48" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5" />
+    <rect x="431" y="495" width="5" height="48" rx="2" fill="#0284c7" />
+    <text x="549.0" y="519.0" class="font-sans leaf-text" fill="#0369a1">Double / Dueling DQN / Rainbow</text>
+  </g>
+
+  <!-- Col 2: Policy-Based Trunk and Leaves -->
+  <path d="M 872 255 L 872 270 L 753 270 L 753 309.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 753 309.0 L 775 309.0" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="775" y="285" width="232" height="48" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5" />
+    <rect x="775" y="285" width="5" height="48" rx="2" fill="#7c3aed" />
+    <text x="893.0" y="309.0" class="font-sans leaf-text" fill="#5b21b6">REINFORCE (モンテカルロ方策勾配)</text>
+  </g>
+
+  <!-- Col 3: Actor-Critic Trunk and Leaves -->
+  <path d="M 1216 255 L 1216 270 L 1097 270 L 1097 519.0" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1097 309.0 L 1119 309.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="1119" y="285" width="232" height="48" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1119" y="285" width="5" height="48" rx="2" fill="#059669" />
+    <text x="1237.0" y="309.0" class="font-sans leaf-text" fill="#065f46">A2C / A3C</text>
+  </g>
+  <path d="M 1097 379.0 L 1119 379.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="1119" y="355" width="232" height="48" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1119" y="355" width="5" height="48" rx="2" fill="#059669" />
+    <text x="1237.0" y="379.0" class="font-sans leaf-text" fill="#065f46">DDPG (連続値・決定論的)</text>
+  </g>
+  <path d="M 1097 449.0 L 1119 449.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="1119" y="425" width="232" height="48" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1119" y="425" width="5" height="48" rx="2" fill="#059669" />
+    <text x="1237.0" y="449.0" class="font-sans leaf-text" fill="#065f46">TRPO / PPO (信頼領域・クリッピング)</text>
+  </g>
+  <path d="M 1097 519.0 L 1119 519.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <g filter="url(#shadow-sm)">
+    <rect x="1119" y="495" width="232" height="48" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1119" y="495" width="5" height="48" rx="2" fill="#059669" />
+    <text x="1237.0" y="519.0" class="font-sans leaf-text" fill="#065f46">SAC (エントロピー最大化)</text>
+  </g>
+
+  <!-- Footer Note -->
+  <text x="700.0" y="610" class="font-sans" font-size="12" fill="#94a3b8" text-anchor="middle">AWS Certified AI Practitioner (AIF-C01) | 強化学習アルゴリズムの分類と体系マップ</text>
+</svg>

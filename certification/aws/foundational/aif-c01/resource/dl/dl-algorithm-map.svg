@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="100%" height="100%">
+  <defs>
+    <!-- Shadows -->
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <filter id="shadow-md" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="cv-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="seq-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="nlp-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="gen-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <style>
+    .font-sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .root-title { font-weight: 700; font-size: 17px; fill: #ffffff; text-anchor: middle; }
+    .root-sub { font-weight: 400; font-size: 12.5px; fill: #94a3b8; text-anchor: middle; }
+    .l1-title { font-weight: 700; font-size: 15px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    .leaf-text { font-weight: 600; font-size: 14px; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="1400" height="560" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Root Node to Level 1 Connections -->
+  <path d="M 700 90 C 700 125, 184.0 115, 184.0 150" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)" stroke-linecap="round" />
+  <path d="M 700 90 C 700 125, 528.0 115, 528.0 150" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+  <path d="M 700 90 C 700 125, 872.0 115, 872.0 150" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+  <path d="M 700 90 C 700 125, 1216.0 115, 1216.0 150" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <!-- Root Node -->
+  <g filter="url(#shadow-md)">
+    <rect x="530.0" y="30" width="340" height="60" rx="12" fill="url(#root-grad)" stroke="#334155" stroke-width="1.5" />
+    <text x="700" y="55" class="font-sans root-title">ディープラーニング</text>
+    <text x="700" y="75" class="font-sans root-sub">(Deep Learning)</text>
+  </g>
+
+  <!-- Trunk and branch paths for 画像・ビジョン (CV) -->
+  <path d="M 184.0 202 L 184.0 218 L 42 218 L 42 430.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 42 270.0 L 66 270.0" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" stroke-linecap="round" />
+  <path d="M 42 350.0 L 66 350.0" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" stroke-linecap="round" />
+  <path d="M 42 430.0 L 66 430.0" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" stroke-linecap="round" />
+
+  <!-- Level 1 Node: 画像・ビジョン (CV) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="49.0" y="150" width="270" height="52" rx="10" fill="url(#cv-grad)" stroke="#1d4ed8" stroke-width="1.5" />
+    <text x="184.0" y="176.0" class="font-sans l1-title">画像・ビジョン (CV)</text>
+  </g>
+
+  <!-- Leaf: CNN / VGG / ResNet -->
+  <g filter="url(#shadow-sm)">
+    <rect x="66" y="245" width="260" height="50" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+    <rect x="66" y="245" width="6" height="50" rx="3" fill="#3b82f6" />
+    <text x="199.0" y="270.0" class="font-sans leaf-text" fill="#1e3a8a">CNN / VGG / ResNet</text>
+  </g>
+
+  <!-- Leaf: Vision Transformer (ViT) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="66" y="325" width="260" height="50" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+    <rect x="66" y="325" width="6" height="50" rx="3" fill="#3b82f6" />
+    <text x="199.0" y="350.0" class="font-sans leaf-text" fill="#1e3a8a">Vision Transformer (ViT)</text>
+  </g>
+
+  <!-- Leaf: YOLO / Mask R-CNN -->
+  <g filter="url(#shadow-sm)">
+    <rect x="66" y="405" width="260" height="50" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+    <rect x="66" y="405" width="6" height="50" rx="3" fill="#3b82f6" />
+    <text x="199.0" y="430.0" class="font-sans leaf-text" fill="#1e3a8a">YOLO / Mask R-CNN</text>
+  </g>
+
+  <!-- Trunk and branch paths for 時系列・系列データ (Sequence) -->
+  <path d="M 528.0 202 L 528.0 218 L 386 218 L 386 430.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 386 270.0 L 410 270.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+  <path d="M 386 350.0 L 410 350.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+  <path d="M 386 430.0 L 410 430.0" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" stroke-linecap="round" />
+
+  <!-- Level 1 Node: 時系列・系列データ (Sequence) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="393.0" y="150" width="270" height="52" rx="10" fill="url(#seq-grad)" stroke="#b45309" stroke-width="1.5" />
+    <text x="528.0" y="176.0" class="font-sans l1-title">時系列・系列データ (Sequence)</text>
+  </g>
+
+  <!-- Leaf: RNN / LSTM / GRU -->
+  <g filter="url(#shadow-sm)">
+    <rect x="410" y="245" width="260" height="50" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="410" y="245" width="6" height="50" rx="3" fill="#f59e0b" />
+    <text x="543.0" y="270.0" class="font-sans leaf-text" fill="#78350f">RNN / LSTM / GRU</text>
+  </g>
+
+  <!-- Leaf: Seq2Seq with Attention -->
+  <g filter="url(#shadow-sm)">
+    <rect x="410" y="325" width="260" height="50" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="410" y="325" width="6" height="50" rx="3" fill="#f59e0b" />
+    <text x="543.0" y="350.0" class="font-sans leaf-text" fill="#78350f">Seq2Seq with Attention</text>
+  </g>
+
+  <!-- Leaf: 1D-CNN -->
+  <g filter="url(#shadow-sm)">
+    <rect x="410" y="405" width="260" height="50" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />
+    <rect x="410" y="405" width="6" height="50" rx="3" fill="#f59e0b" />
+    <text x="543.0" y="430.0" class="font-sans leaf-text" fill="#78350f">1D-CNN</text>
+  </g>
+
+  <!-- Trunk and branch paths for 自然言語・基盤モデル (NLP / LLM) -->
+  <path d="M 872.0 202 L 872.0 218 L 730 218 L 730 430.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 730 270.0 L 754 270.0" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+  <path d="M 730 350.0 L 754 350.0" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+  <path d="M 730 430.0 L 754 430.0" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" stroke-linecap="round" />
+
+  <!-- Level 1 Node: 自然言語・基盤モデル (NLP / LLM) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="737.0" y="150" width="270" height="52" rx="10" fill="url(#nlp-grad)" stroke="#6d28d9" stroke-width="1.5" />
+    <text x="872.0" y="176.0" class="font-sans l1-title">自然言語・基盤モデル (NLP / LLM)</text>
+  </g>
+
+  <!-- Leaf: Transformer (Attention) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="754" y="245" width="260" height="50" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5" />
+    <rect x="754" y="245" width="6" height="50" rx="3" fill="#8b5cf6" />
+    <text x="887.0" y="270.0" class="font-sans leaf-text" fill="#4c1d95">Transformer (Attention)</text>
+  </g>
+
+  <!-- Leaf: BERT (Encoder型) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="754" y="325" width="260" height="50" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5" />
+    <rect x="754" y="325" width="6" height="50" rx="3" fill="#8b5cf6" />
+    <text x="887.0" y="350.0" class="font-sans leaf-text" fill="#4c1d95">BERT (Encoder型)</text>
+  </g>
+
+  <!-- Leaf: GPT (Decoder型 / LLM) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="754" y="405" width="260" height="50" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5" />
+    <rect x="754" y="405" width="6" height="50" rx="3" fill="#8b5cf6" />
+    <text x="887.0" y="430.0" class="font-sans leaf-text" fill="#4c1d95">GPT (Decoder型 / LLM)</text>
+  </g>
+
+  <!-- Trunk and branch paths for 生成モデル (Generative AI) -->
+  <path d="M 1216.0 202 L 1216.0 218 L 1074 218 L 1074 430.0" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1074 270.0 L 1098 270.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+  <path d="M 1074 350.0 L 1098 350.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+  <path d="M 1074 430.0 L 1098 430.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" stroke-linecap="round" />
+
+  <!-- Level 1 Node: 生成モデル (Generative AI) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1081.0" y="150" width="270" height="52" rx="10" fill="url(#gen-grad)" stroke="#047857" stroke-width="1.5" />
+    <text x="1216.0" y="176.0" class="font-sans l1-title">生成モデル (Generative AI)</text>
+  </g>
+
+  <!-- Leaf: GAN (StyleGAN 等) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1098" y="245" width="260" height="50" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1098" y="245" width="6" height="50" rx="3" fill="#10b981" />
+    <text x="1231.0" y="270.0" class="font-sans leaf-text" fill="#064e3b">GAN (StyleGAN 等)</text>
+  </g>
+
+  <!-- Leaf: VAE (変分自己符号化器) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1098" y="325" width="260" height="50" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1098" y="325" width="6" height="50" rx="3" fill="#10b981" />
+    <text x="1231.0" y="350.0" class="font-sans leaf-text" fill="#064e3b">VAE (変分自己符号化器)</text>
+  </g>
+
+  <!-- Leaf: Diffusion Models (Stable Diffusion) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1098" y="405" width="260" height="50" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+    <rect x="1098" y="405" width="6" height="50" rx="3" fill="#10b981" />
+    <text x="1231.0" y="430.0" class="font-sans leaf-text" fill="#064e3b">Diffusion Models (Stable Diffusion)</text>
+  </g>
+
+  <!-- Footer Note -->
+  <text x="700.0" y="535" class="font-sans" font-size="12" fill="#94a3b8" text-anchor="middle">AWS Certified AI Practitioner (AIF-C01) | ディープラーニングアルゴリズム全体の分類マップ</text>
+</svg>

@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+
 /**
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
@@ -27,4 +29,17 @@
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Jupyter Notebook HTML outputs (pandas DataFrame etc.) */
+.nb-html-output {
+  overflow-x: auto;
+  margin-bottom: var(--ifm-leading);
+}
+
+.nb-html-output table {
+  display: table;
+  width: auto;
+  font-size: 0.85rem;
+  border-collapse: collapse;
 }

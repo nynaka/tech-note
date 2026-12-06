@@ -1,6 +1,8 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -39,10 +41,43 @@ const config: Config = {
     [
       '@docusaurus/plugin-content-docs',
       {
+        id: 'certification',
+        path: 'certification',
+        routeBasePath: 'certification',
+        sidebarPath: './sidebarsCertification.ts',
+        remarkPlugins: [remarkMath],
+        rehypePlugins: [rehypeKatex],
+        async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
+          const items = await defaultSidebarItemsGenerator(args);
+          const sortItems = (items: any[]): any[] =>
+            items
+              .sort((a: any, b: any) => {
+                if (a.id === 'index') return -1;
+                if (b.id === 'index') return 1;
+                const aIsCategory = a.type === 'category';
+                const bIsCategory = b.type === 'category';
+                if (aIsCategory && !bIsCategory) return -1;
+                if (!aIsCategory && bIsCategory) return 1;
+                return (a.label ?? a.id ?? '').localeCompare(b.label ?? b.id ?? '');
+              })
+              .map((item: any) =>
+                item.type === 'category'
+                  ? { ...item, items: sortItems(item.items) }
+                  : item
+              );
+          return sortItems(items);
+        },
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
         id: 'draft',
         path: 'draft',
         routeBasePath: 'draft',
-        sidebarPath: './sidebars.ts',
+        sidebarPath: './sidebarsDraft.ts',
+        remarkPlugins: [remarkMath],
+        rehypePlugins: [rehypeKatex],
         async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
           const items = await defaultSidebarItemsGenerator(args);
           const sortItems = (items: any[]): any[] =>
@@ -74,6 +109,8 @@ const config: Config = {
         docs: {
           routeBasePath: "/",
           sidebarPath: './sidebars.ts',
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
           async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
             let items = await defaultSidebarItemsGenerator(args);
             if (args.sidebarName === 'tutorialSidebar') {
@@ -166,6 +203,13 @@ const config: Config = {
           sidebarId: 'exampleSidebar',
           position: 'left',
           label: 'Example',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'certificationSidebar',
+          docsPluginId: 'certification',
+          position: 'left',
+          label: '資格試験対策',
         },
         {
           type: 'docSidebar',

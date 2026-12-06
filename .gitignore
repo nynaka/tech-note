@@ -8,6 +8,8 @@
 # Generated files
 .docusaurus
 .cache-loader
+*.nb.md
+_nb_assets/
 
 # Misc
 .DS_Store
