@@ -69,37 +69,6 @@ const config: Config = {
         },
       },
     ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'draft',
-        path: 'draft',
-        routeBasePath: 'draft',
-        sidebarPath: './sidebarsDraft.ts',
-        remarkPlugins: [remarkMath],
-        rehypePlugins: [rehypeKatex],
-        async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
-          const items = await defaultSidebarItemsGenerator(args);
-          const sortItems = (items: any[]): any[] =>
-            items
-              .sort((a: any, b: any) => {
-                if (a.id === 'index') return -1;
-                if (b.id === 'index') return 1;
-                const aIsCategory = a.type === 'category';
-                const bIsCategory = b.type === 'category';
-                if (aIsCategory && !bIsCategory) return -1;
-                if (!aIsCategory && bIsCategory) return 1;
-                return (a.label ?? a.id ?? '').localeCompare(b.label ?? b.id ?? '');
-              })
-              .map((item: any) =>
-                item.type === 'category'
-                  ? { ...item, items: sortItems(item.items) }
-                  : item
-              );
-          return sortItems(items);
-        },
-      },
-    ],
   ],
 
   presets: [
@@ -112,11 +81,7 @@ const config: Config = {
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
-            let items = await defaultSidebarItemsGenerator(args);
-            if (args.sidebarName === 'tutorialSidebar') {
-              items = items.filter(item => !(item.type === 'category' && (item.dirName === 'example' || item.dirName === './example')));
-            }
-            const docsMap = new Map(args.docs.map(doc => [doc.id, doc.source]));
+            const items = await defaultSidebarItemsGenerator(args);
             const sortItems = (items: any[]): any[] =>
               items
                 .sort((a: any, b: any) => {
@@ -127,14 +92,6 @@ const config: Config = {
                   const bIsCategory = b.type === 'category';
                   if (aIsCategory && !bIsCategory) return -1;
                   if (!aIsCategory && bIsCategory) return 1;
-
-                  const isNetworkA = a.id?.startsWith('example/network/');
-                  const isNetworkB = b.id?.startsWith('example/network/');
-                  if (isNetworkA && isNetworkB) {
-                    const aSource = docsMap.get(a.id) ?? a.id ?? '';
-                    const bSource = docsMap.get(b.id) ?? b.id ?? '';
-                    return aSource.localeCompare(bSource);
-                  }
 
                   // 同種はアルファベット順
                   return (a.label ?? a.id ?? '').localeCompare(b.label ?? b.id ?? '');
@@ -200,23 +157,10 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'exampleSidebar',
-          position: 'left',
-          label: 'Example',
-        },
-        {
-          type: 'docSidebar',
           sidebarId: 'certificationSidebar',
           docsPluginId: 'certification',
           position: 'left',
           label: '資格試験対策',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'draftSidebar',
-          docsPluginId: 'draft',
-          position: 'left',
-          label: '下書き',
         },
         //{
         //  type: 'docSidebar',

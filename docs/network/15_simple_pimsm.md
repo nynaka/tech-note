@@ -1,5 +1,5 @@
 ---
-title: PIM-SMの設定例
+title: PIM-SMの設定例 (VyOS)
 ---
 
 PIM-SMのマルチキャスト設定例
