@@ -9,7 +9,7 @@ LocalStack
 
 ## 概要
 
-**LocalStack** は、ローカルマシン上の Docker コンテナ内でクラウドサービスをエミュレートできる開発・テスト用プラットフォームです。実際のクラウド環境に接続せずにアプリケーションの開発、結合テスト、IaC（Terraform / Bicep / CloudFormation 等）の検証を行えます。
+**LocalStack** は、ローカルマシン上でクラウドサービスをエミュレートできる開発・テスト用プラットフォームです。実際のクラウド環境に接続せずにアプリケーションの開発、結合テスト、IaC（Terraform / Bicep / CloudFormation 等）の検証を行えます。
 
 主な特徴は以下のとおりです。
 
@@ -37,6 +37,90 @@ flowchart LR
 
 - **Docker**（Docker Desktop または Docker Engine）がインストールされ、起動していること
 - **LocalStack アカウント**を作成していること
+
+<details>
+<summary>ここでの前提環境</summary>
+- WSL Debian 環境の用意
+
+    ```powershell
+    wsl --install Debian --name Localstack
+    ```
+
+    | 項目        | 設定値 |
+    | :---------- | :----- |
+    | ログイン ID | debian |
+
+    ※ ちゃんと運用する時は、ちゃんとした ID / パスワードも検討しましょう。
+
+- Docker のインストール
+    - Docker の GPG 鍵とリポジトリを追加
+
+        ```bash
+        # Docker の公式 GPG 鍵を追加
+        sudo apt update
+        sudo apt install -y ca-certificates curl
+        sudo install -m 0755 -d /etc/apt/keyrings
+        sudo curl \
+            -fsSL https://download.docker.com/linux/debian/gpg \
+            -o /etc/apt/keyrings/docker.asc
+        sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+        # apt リポジトリを追加
+        sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+        Types: deb
+        URIs: https://download.docker.com/linux/debian
+        Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+        Components: stable
+        Architectures: $(dpkg --print-architecture)
+        Signed-By: /etc/apt/keyrings/docker.asc
+        EOF
+
+        sudo apt update
+        ```
+
+    - Docker パッケージのインストール
+
+        ```bash
+        sudo apt install -y \
+            docker-ce docker-ce-cli \
+            containerd.io docker-buildx-plugin \
+            docker-compose-plugin
+        ```
+
+    - 自動起動設定
+
+        ```bash
+        sudo systemctl enable docker.service containerd.service
+        ```
+
+    - インストール後の設定
+
+        ```bash
+        # 現在のユーザーを docker グループに追加
+        sudo usermod -aG docker $USER
+        # グループの変更を即時反映（または一度ログアウト・ログイン）
+        newgrp docker
+        ```
+
+- Nodejs のインストール
+
+    ```bash
+    # nvm のインストール
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+
+    # .bashrc の再読み込み
+    source $HOME/.bashrc
+
+    # Node.js の最新安定板のインストール
+    nvm install --lts
+    ```
+
+- その他にインストールが必要なパッケージ
+
+    ```bash
+    sudo apt install -y libatomic1
+    ```
+</details>
 
 ### 無料版と有料版の違い
 
@@ -96,13 +180,17 @@ LocalStack では、AWS・Azure の両方に対応した次世代 CLI ツール 
     lstk doctor
     ```
 
+    `✔︎ All checks passed` が表示されれば Locakstack 環境の準備終了です。
+
 ---
 
 ## 各種操作
 
 ### AWS の場合
 
-LocalStack for AWS の起動方法は、`docker compose` を用いる方法と `lstk` CLI を用いる方法があります。
+**LocalStack for AWS の起動**
+
+`docker compose` を用いる方法と `lstk` CLI を用いる方法があります。
 
 - 方法 1: Docker Compose で起動する
 
@@ -135,41 +223,104 @@ LocalStack for AWS の起動方法は、`docker compose` を用いる方法と `
 
 - 方法 2: `lstk` CLI で起動する
 
-    ```bash
-    # 起動（初回は対話形式でエミュレータ種別に AWS を選択）
-    lstk start
+    - 起動
+
+        ```bash
+        # 起動（初回は対話形式でエミュレータ種別に AWS を選択）
+        lstk start
+        ```
     
-    # 停止
-    lstk stop
-    ```
+    - lstk 対話処理
+
+        ```text
+           ▟████▖   lstk (2.1.3)
+          ▟██▙█▙█▟  LocalStack ...
+            ▀▛▀▛▀   .config/lstk/config.toml
+        
+        ? Which emulator would you like to use?
+        ● [A] AWS
+        ○ [S] Snowflake
+        ○ [Z] Azure
+        ```
+
+        `AWS` を選択すると、AWS 用の環境を用意してくれます。
+
+        ```text
+        ? Set up a LocalStack profile for AWS CLI and SDKs in ~/.aws? [Y/n]
+        ```
+
+        `Y` もしくはエンタキーで、Localstack 用のプロファイルを用意してくれます。
+
+    - 停止
+
+        ```
+        lstk stop
+        ```
 
 #### AWS CLI を使用する場合
 
 AWS CLI から LocalStack へ接続するには、**標準の `aws` コマンドに `--endpoint-url` を指定する方法**と、ラッパーツールの **`awslocal`（または `lstk aws`）を使用する方法**があります。
 
-- 標準の `aws` CLI を使う場合
+- 公式の AWS CLI を使う場合
 
-    LocalStack はダミーの認証情報で動作するため、まず環境変数（または `aws configure`）でダミー値を設定します。
+    LocalStack はダミーの認証情報で動作するため、まず環境変数（または `aws configure`）でダミー値を設定します。  
+    lstk コマンドで Localstack を起動し、初回起動時にプロファイル作成した場合は不要です。
 
-    ```bash title="terminal"
-    export AWS_ACCESS_KEY_ID="test"
-    export AWS_SECRET_ACCESS_KEY="test"
-    export AWS_DEFAULT_REGION="ap-northeast-1"
+    <details>
+    <summary>AWS CLI のインストール</summary>
 
-    # S3 バケットの作成
-    aws --endpoint-url=http://localhost:4566 s3 mb s3://my-local-bucket
+    [公式サイトのインストール手順](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html) に従ってインストールします。  
+    unzip コマンド、gpg コマンドがないとエラーになります。
 
-    # ファイルのアップロード
-    echo "hello localstack" > sample.txt
-    aws --endpoint-url=http://localhost:4566 s3 cp sample.txt s3://my-local-bucket/
-
-    # バケット内オブジェクトの一覧表示
-    aws --endpoint-url=http://localhost:4566 s3 ls s3://my-local-bucket/
+    ```bash
+    # unzip コマンド、gpg コマンドのインストール
+    sudo apt install -y unzip gpg
+    # AWS CLI のインストール
+    curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
     ```
 
-    :::tip[`AWS_ENDPOINT_URL` 環境変数]
-    AWS CLI v2（2.13 以降）では、環境変数 `AWS_ENDPOINT_URL=http://localhost:4566` を設定しておくと、毎回の `--endpoint-url` 指定を省略できます。
-    :::
+    ```bash
+    # PATH設定
+    echo 'export PATH=$HOME/.local/bin:$PATH' >> $HOME/.bashrc
+    # AWS CLI サブコマンドタブ補完設定
+    echo 'complete -C $HOME/.local/bin/aws_completer aws' >> $HOME/.bashrc
+    # 設定反映
+    source $HOME/.bashrc
+    ```
+    </details>
+
+    - profile を使用する場合
+
+        ```bash
+        # S3 バケットの作成
+        aws s3 mb s3://my-local-bucket --profile localstack
+
+        # ファイルのアップロード
+        echo "hello localstack" > sample.txt
+        aws s3 cp sample.txt s3://my-local-bucket/ --profile localstack
+
+        # バケット内オブジェクトの一覧表示
+        aws s3 ls s3://my-local-bucket/ --profile localstack
+        ```
+
+    - 環境変数を使用する場合
+
+        ```bash title="terminal"
+        export AWS_ACCESS_KEY_ID="test"
+        export AWS_SECRET_ACCESS_KEY="test"
+        export AWS_DEFAULT_REGION="ap-northeast-1"
+        export AWS_ENDPOINT_URL="http://localhost:4566"
+
+        # S3 バケットの作成
+        aws s3 mb s3://my-local-bucket
+
+        # ファイルのアップロード
+        echo "hello localstack" > sample.txt
+        aws s3 cp sample.txt s3://my-local-bucket/
+
+        # バケット内オブジェクトの一覧表示
+        aws s3 ls s3://my-local-bucket/
+        ```
 
 - `awslocal` / `lstk aws` を使う場合
 

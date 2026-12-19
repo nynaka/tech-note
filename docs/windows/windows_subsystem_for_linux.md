@@ -25,7 +25,7 @@ Windows Subsystem for Linux (WSL)
     wsl --install
     ```
 
-    このコマンドで WSL2 と既定の Linux ディストリビューション（Ubuntu）がインストールされます。  
+    このコマンドで WSL2 と既定の Linux ディストリビューション（Ubuntu）がインストールされ、たはずなのですが、最近は WSL2 だけがインストールされるみたいです。  
     Ubuntu 24.04 をインストールしたい場合は、下記のように Linux ディストリビューションを指定してインストールコマンドを実行します。
 
     ```powershell
@@ -53,6 +53,18 @@ Windows Subsystem for Linux (WSL)
     wsl --list --online
     # または
     wsl -l -o
+    ```
+
+- WSL 環境に Linux ディストリビューションをインストールする
+
+    ```powershell
+    wsl --install -d Debian
+    ```
+
+    同一のディストリビューションを複数インストールしたい場合は `--name 環境名` のようにして名前を付けると複数環境をインストールできます。
+
+    ```powershell
+    wsl --install -d Debian --name Debian2 
     ```
 
 - WSL 環境にインストールした Linux 一覧表示
